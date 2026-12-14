@@ -1,0 +1,45 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+frontend/playwright-report/
+frontend/test-results/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+*.tmp
+
+# Confidential assessment
+Joveo_Talent_Agent_Assessment.pdf
+Joveo API*.txt
+
+# Private discovery output
+local-output/
+
+# Historical validation notes contain live results and submission details.
+/docs/live-validation.md
+/docs/phase-1-report.md
+/docs/phase-2-report.md
+/docs/phase-3-report.md
+/docs/phase-4-report.md
+/docs/phase-5-report.md
+/docs/phase-6-report.md
+/docs/phase-6.1-report.md

@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.0",
+  "report_id": "58fb0875-a9f1-4fce-a602-4289fff1147d",
+  "generated_at": "2026-12-14T12:00:00Z",
+  "original_hiring_request": null,
+  "clarified_criteria": null,
+  "search_plan": {
+    "canonical_title": "Mechanical Engineer",
+    "title_variants": [],
+    "country": "US",
+    "location": "Texas",
+    "start_date": "2026-11-15",
+    "end_date": "2026-12-14",
+    "target_postings": 100,
+    "seniority": null,
+    "work_arrangement": null,
+    "preferred_currency": null,
+    "assumptions": [
+      "Synthetic fixture with zero relevant postings. No provider was queried."
+    ]
+  },
+  "executive_summary": [
+    {
+      "level": "Low",
+      "evidence_count": 0,
+      "denominator": 0,
+      "evidence_ids": [],
+      "limitations": [
+        "Fictional zero-evidence fixture.",
+        "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+        "Discovery ended below its relevant-posting target.",
+        "The eligible sample is small."
+      ],
+      "text": "The search observed 0 relevant postings, and the eligible sample covered 0 distinct employers."
+    },
+    {
+      "level": "Low",
+      "evidence_count": 0,
+      "denominator": 0,
+      "evidence_ids": [],
+      "limitations": [
+        "Fictional zero-evidence fixture.",
+        "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+        "Discovery ended below its relevant-posting target.",
+        "The eligible sample is small."
+      ],
+      "text": "The eligible evidence is insufficient for reliable hiring-market conclusions."
+    }
+  ],
+  "demand": {
+    "metrics": {
+      "relevant_unique_count": 0,
+      "analysis_eligible_count": 0,
+      "successfully_analyzed_count": 0,
+      "distinct_employers": 0,
+      "employer_frequency": {},
+      "employers_missing": 0,
+      "title_frequency": {},
+      "geographic_frequency": {},
+      "seniority_frequency": {},
+      "employment_type_frequency": {},
+      "work_arrangement_frequency": {},
+      "target": 100,
+      "target_attainment": 0.0,
+      "recency": {
+        "start_date": "2026-11-15",
+        "end_date": "2026-12-14",
+        "explicit_window": false,
+        "publication_in_window": 0,
+        "publication_outside_window": 0,
+        "publication_unknown": 0,
+        "update_in_window": 0,
+        "update_outside_window": 0,
+        "update_unknown": 0,
+        "publication_coverage": null,
+        "update_coverage": null,
+        "publication_confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "denominator": 0,
+          "evidence_ids": [],
+          "limitations": [
+            "Fictional zero-evidence fixture.",
+            "Publication dates cover only postings with an original publication timestamp."
+          ]
+        },
+        "update_confidence": {
+          "level": "Low",
+          "evidence_count": 0,
+          "denominator": 0,
+          "evidence_ids": [],
+          "limitations": [
+            "Fictional zero-evidence fixture.",
+            "Update timestamps describe listing changes and cannot establish original publication recency."
+          ]
+        }
+      },
+      "limitations": [
+        "Fictional zero-evidence fixture.",
+        "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+        "Discovery ended below its relevant-posting target.",
+        "The eligible sample is small."
+      ],
+      "confidence": {
+        "level": "Low",
+        "evidence_count": 0,
+        "denominator": 0,
+        "evidence_ids": [],
+        "limitations": [
+          "Fictional zero-evidence fixture.",
+          "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+          "Discovery ended below its relevant-posting target.",
+          "The eligible sample is small."
+        ]
+      }
+    },
+    "insight": {
+      "level": "Low",
+      "evidence_count": 0,
+      "denominator": 0,
+      "evidence_ids": [],
+      "limitations": [
+        "Fictional zero-evidence fixture.",
+        "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+        "Discovery ended below its relevant-posting target.",
+        "The eligible sample is small."
+      ],
+      "text": "The search observed 0 relevant postings, and the eligible sample covered 0 distinct employers."
+    }
+  },
+  "compensation": {
+    "metrics": {
+      "relevant_count": 0,
+      "eligible_count": 0,
+      "salary_text_count": 0,
+      "normalized_count": 0,
+      "usable_annual_count": 0,
+      "disclosure_coverage": null,
+      "usable_coverage": null,
+      "observations": [],
+      "unparsed_evidence_ids": [],
+      "groups": [],
+      "seniority_groups": [],
+      "kind_distribution": {},
+      "confidence": {
+        "level": "Low",
+        "evidence_count": 0,
+        "denominator": 0,
+        "evidence_ids": [],
+        "limitations": [
+          "Fictional zero-evidence fixture.",
+          "Annual statistics use posting midpoints within each currency and salary kind.",
+          "No comparable annual salary observations are available."
+        ]
+      },
+      "limitations": [
+        "Fictional zero-evidence fixture.",
+        "Annual statistics use posting midpoints within each currency and salary kind.",
+        "No comparable annual salary observations are available."
+      ]
+    },
+    "insight": {
+      "level": "Low",
+      "evidence_count": 0,
+      "denominator": 0,
+      "evidence_ids": [],
+      "limitations": [
+        "Fictional zero-evidence fixture.",
+        "Annual statistics use posting midpoints within each currency and salary kind.",
+        "No comparable annual salary observations are available."
+      ],
+      "text": "Usable annual compensation was available for 0 of 0 eligible postings."
+    },
+    "annualization_method": "Annual amounts use source units, with monthly pay multiplied by 12, weekly pay by 52, and hourly pay annualized only when weekly hours are stated. Group statistics use annual posting midpoints and linear percentiles within each currency and salary kind."
+  },
+  "skills": {
+    "analyzed_count": 0,
+    "ranked": [],
+    "contextual_evidence": [],
+    "insight": {
+      "level": "Low",
+      "evidence_count": 0,
+      "denominator": 0,
+      "evidence_ids": [],
+      "limitations": [
+        "Fictional zero-evidence fixture.",
+        "Skills are explicit mentions in available listing snippets. Snippets may omit requirements.",
+        "The analyzed sample is small."
+      ],
+      "text": "Verified skill mentions are unavailable for the eligible sample."
+    }
+  },
+  "recommendations": {
+    "title": {
+      "action": "Use the approved title: Mechanical Engineer.",
+      "rationale": {
+        "level": "Low",
+        "evidence_count": 0,
+        "denominator": 0,
+        "evidence_ids": [],
+        "limitations": [
+          "Fictional zero-evidence fixture.",
+          "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+          "Discovery ended below its relevant-posting target.",
+          "The eligible sample is small."
+        ],
+        "text": "The title preserves the approved role and specialty. An exact match was unavailable in the eligible titles."
+      }
+    },
+    "salary": {
+      "action": "Gather additional comparable pay disclosures before setting a salary band.",
+      "rationale": {
+        "level": "Low",
+        "evidence_count": 0,
+        "denominator": 0,
+        "evidence_ids": [],
+        "limitations": [
+          "Fictional zero-evidence fixture.",
+          "Annual statistics use posting midpoints within each currency and salary kind.",
+          "No comparable annual salary observations are available."
+        ],
+        "text": "A comparable advertised group with adequate coverage and matching currency and seniority is unavailable."
+      }
+    },
+    "salary_band": null,
+    "potential_core": [],
+    "optional": [],
+    "confirm_with_hiring_manager": [],
+    "strategy": [
+      {
+        "action": "Build a larger sample within the approved role, location, and date constraints.",
+        "rationale": {
+          "level": "Low",
+          "evidence_count": 0,
+          "denominator": 0,
+          "evidence_ids": [],
+          "limitations": [
+            "Fictional zero-evidence fixture.",
+            "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+            "Discovery ended below its relevant-posting target.",
+            "The eligible sample is small."
+          ],
+          "text": "A broader evidence sample within scope would make vacancy positioning easier to assess."
+        }
+      },
+      {
+        "action": "Collect role- and seniority-matched pay disclosures in the source currency.",
+        "rationale": {
+          "level": "Low",
+          "evidence_count": 0,
+          "denominator": 0,
+          "evidence_ids": [],
+          "limitations": [
+            "Fictional zero-evidence fixture.",
+            "Annual statistics use posting midpoints within each currency and salary kind.",
+            "No comparable annual salary observations are available."
+          ],
+          "text": "A comparable advertised group with adequate coverage and matching currency and seniority is unavailable."
+        }
+      },
+      {
+        "action": "Ask the hiring manager to separate essential skills from preferences before screening.",
+        "rationale": {
+          "level": "Low",
+          "evidence_count": 0,
+          "denominator": 0,
+          "evidence_ids": [],
+          "limitations": [
+            "Fictional zero-evidence fixture.",
+            "Skills are explicit mentions in available listing snippets. Snippets may omit requirements.",
+            "The analyzed sample is small."
+          ],
+          "text": "Snippet mentions describe the observed sample and may omit hiring requirements."
+        }
+      }
+    ]
+  },
+  "market_outlook": {
+    "classification": "insufficient_evidence",
+    "rationale": {
+      "level": "Low",
+      "evidence_count": 0,
+      "denominator": 0,
+      "evidence_ids": [],
+      "limitations": [
+        "Listing counts do not measure candidate supply, application volume, or hiring outcomes."
+      ],
+      "text": "The available posting evidence is insufficient to assess how easy or difficult hiring will be."
+    },
+    "indicators_considered": [
+      "Observed employer-side posting sample"
+    ],
+    "missing_indicators": [
+      "Matched qualified applicants per opening",
+      "Matched time-to-fill and comparison benchmark"
+    ],
+    "supplemental_indicators": null
+  },
+  "evidence_references": [],
+  "run_notes": {
+    "source": {
+      "original_request": null,
+      "clarification_history": null,
+      "clarification_attempts": null,
+      "interpreted_criteria": null,
+      "discovery_counts": null,
+      "search_attempts": null,
+      "provider_requests": null,
+      "tool_rounds": null,
+      "planning_llm_calls": null,
+      "provider_errors": null,
+      "provider_error_count": null,
+      "completion_reason": null,
+      "warnings": []
+    },
+    "assumptions": [
+      "Synthetic fixture with zero relevant postings. No provider was queried."
+    ],
+    "analysis": {
+      "eligible_count": 0,
+      "snippet_count": 0,
+      "analyzed_count": 0,
+      "analyzed_coverage": null,
+      "successful_batches": 0,
+      "failed_batches": 0,
+      "skipped_batches": 0,
+      "llm_calls": 0
+    },
+    "analysis_status": "insufficient_evidence",
+    "salary_disclosure_coverage": null,
+    "usable_salary_coverage": null,
+    "publication_date_coverage": null,
+    "report_llm_calls": 0,
+    "report_repair_attempts": 0,
+    "narrative": "deterministic",
+    "warnings": [
+      "No relevant records satisfied the analysis eligibility criteria."
+    ],
+    "limitations": [
+      "Fictional zero-evidence fixture.",
+      "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+      "Discovery ended below its relevant-posting target.",
+      "The eligible sample is small.",
+      "Annual statistics use posting midpoints within each currency and salary kind.",
+      "No comparable annual salary observations are available.",
+      "Skills are explicit mentions in available listing snippets. Snippets may omit requirements.",
+      "The analyzed sample is small."
+    ]
+  },
+  "warnings": [
+    "No relevant records satisfied the analysis eligibility criteria."
+  ],
+  "limitations": [
+    "Fictional zero-evidence fixture.",
+    "This is an observed discovery sample. Provider totals do not verify market-wide vacancies or growth.",
+    "Discovery ended below its relevant-posting target.",
+    "The eligible sample is small.",
+    "Annual statistics use posting midpoints within each currency and salary kind.",
+    "No comparable annual salary observations are available.",
+    "Skills are explicit mentions in available listing snippets. Snippets may omit requirements.",
+    "The analyzed sample is small."
+  ],
+  "status": "insufficient_evidence",
+  "data_origin": "synthetic"
+}
