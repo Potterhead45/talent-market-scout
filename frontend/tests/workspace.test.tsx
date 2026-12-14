@@ -7,7 +7,7 @@ import { Research } from '../src/Research'
 import { RunPage } from '../src/RunPage'
 import type { Capabilities, Run } from '../src/types'
 
-const capabilities: Capabilities = { demo_enabled: true, live_enabled: false, live_markets: [], session_ttl_minutes: 45,
+const capabilities: Capabilities = { demo_enabled: true, report_import_enabled: true, live_enabled: false, live_markets: [], session_ttl_minutes: 45,
   limits: { target_postings: 100, max_provider_calls: 12, max_analysis_calls: 20 } }
 
 const paused: Run = {
@@ -67,6 +67,27 @@ describe('recruiter controls', () => {
     } finally {
       boot.mockRestore()
       catalog.mockRestore()
+    }
+  })
+
+  it('omits local report imports in the public workspace', async () => {
+    sessionStorage.clear()
+    const boot = vi.spyOn(api, 'capabilities').mockResolvedValue({ ...capabilities, report_import_enabled: false })
+    const catalog = vi.spyOn(api, 'examples').mockResolvedValue([])
+    const scroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {})
+    try {
+      render(<App />)
+      const user = userEvent.setup()
+      await user.click(screen.getByRole('button', { name: /^Examples$/ }))
+      expect(await screen.findByRole('heading', { name: 'Synthetic examples' })).toBeVisible()
+      expect(screen.queryByLabelText('Import a saved brief')).not.toBeInTheDocument()
+      await user.click(screen.getByRole('button', { name: /^Market brief$/ }))
+      expect(screen.getByText('Complete a synthetic research run to open its brief.')).toBeVisible()
+      expect(screen.queryByLabelText('Import a saved brief')).not.toBeInTheDocument()
+    } finally {
+      boot.mockRestore()
+      catalog.mockRestore()
+      scroll.mockRestore()
     }
   })
 })

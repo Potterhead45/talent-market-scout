@@ -22,6 +22,7 @@ from app.services.run_manager import RunManager, RunProblem, owner_fingerprint
 from app.services.runtime import Runtime, make_runtime
 
 _COOKIE = "talent_scout_session"
+_RENDER_COOKIE = "__Host-talent_scout_session"
 _TOKEN_SHAPE = re.compile(r"^[A-Za-z0-9_-]{43}$")
 _FRONTEND = Path(__file__).resolve().parents[1] / "frontend" / "dist"
 
@@ -33,10 +34,17 @@ def _local(request: Request) -> bool:
         return False
 
 
-def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..., Runtime] = make_runtime) -> FastAPI:
+def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..., Runtime] = make_runtime,
+               render_hostname: str | None = None) -> FastAPI:
+    cookie = _RENDER_COOKIE if render_hostname else _COOKIE
+    origins = [f"https://{render_hostname}"] if render_hostname else LOCAL_ORIGINS
+    hosts = [render_hostname] if render_hostname else ["127.0.0.1", "localhost", *(["testserver"] if settings else [])]
+
     @asynccontextmanager
     async def lifespan(application: FastAPI):
-        application.state.runs = RunManager(settings or load_settings(), runtime_factory)
+        application.state.runs = RunManager(settings or load_settings(), runtime_factory,
+                                            capacity=16 if render_hostname else 32,
+                                            absolute_retention=bool(render_hostname))
         try:
             yield
         finally:
@@ -45,13 +53,14 @@ def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..
     application = FastAPI(
         title="Talent Market Scout API", version="1.0.0", lifespan=lifespan,
         description="Local recruiter research, LangGraph clarification, and validated market briefs.",
+        openapi_url=None if render_hostname else "/openapi.json",
+        redirect_slashes=not render_hostname,
     )
-    application.add_middleware(WebPolicy)
-    application.add_middleware(CORSMiddleware, allow_origins=LOCAL_ORIGINS, allow_credentials=True,
+    application.add_middleware(WebPolicy, render_hostname=render_hostname)
+    application.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,
                                allow_methods=["GET", "POST"], allow_headers=["Content-Type"],
                                expose_headers=["Content-Disposition"])
-    application.add_middleware(TrustedHostMiddleware,
-                               allowed_hosts=["127.0.0.1", "localhost", *(["testserver"] if settings else [])])
+    application.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts, www_redirect=False)
 
     @application.exception_handler(RunProblem)
     async def run_problem(_request, error: RunProblem):
@@ -79,14 +88,14 @@ def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..
         return request.app.state.runs
 
     def owner(request: Request, response: Response | None = None) -> str:
-        token = request.cookies.get(_COOKIE, "")
+        token = request.cookies.get(cookie, "")
         if _TOKEN_SHAPE.fullmatch(token):
             return owner_fingerprint(token)
         if response is None:
             raise RunProblem(404, "run_not_found", "This run is unavailable or has expired.")
         token = token_urlsafe(32)
-        response.set_cookie(_COOKIE, token, path="/api", httponly=True, samesite="strict",
-                            secure=request.url.scheme == "https")
+        response.set_cookie(cookie, token, path="/" if render_hostname else "/api", httponly=True, samesite="strict",
+                            secure=bool(render_hostname) or request.url.scheme == "https")
         return owner_fingerprint(token)
 
     @api.get("/health")
@@ -97,8 +106,9 @@ def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..
     def capabilities(request: Request, response: Response) -> Capabilities:
         owner(request, response)
         runs = manager(request)
-        markets = runs.live_markets() if _local(request) else []
+        markets = runs.live_markets() if not render_hostname and _local(request) else []
         return Capabilities(live_enabled=bool(markets), live_markets=markets,
+                            report_import_enabled=not render_hostname,
                             session_ttl_minutes=runs.settings.web_session_ttl_minutes,
                             limits={"target_postings": 100, "max_provider_calls": 12, "max_analysis_calls": 20})
 
@@ -114,6 +124,8 @@ def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..
 
     @api.post("/runs", status_code=202)
     def start_run(request: Request, response: Response, body: NewRun) -> RunSnapshot:
+        if body.mode == "live" and render_hostname:
+            raise RunProblem(403, "live_disabled", "Live research is unavailable on the public demonstration.")
         if body.mode == "live" and not _local(request):
             raise RunProblem(403, "live_local_only", "Live provider execution is restricted to the local machine.")
         return manager(request).start(owner(request, response), body)
@@ -134,9 +146,10 @@ def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..
     def read_events(request: Request, run_id: UUID, after: int = Query(default=0, ge=0)) -> list[ProgressEvent]:
         return [event for event in manager(request).get(owner(request), run_id).events if event.sequence > after]
 
-    @api.post("/reports/import", status_code=201)
-    def import_report(request: Request, response: Response, body: MarketBrief) -> RunSnapshot:
-        return manager(request).import_report(owner(request, response), body)
+    if not render_hostname:
+        @api.post("/reports/import", status_code=201)
+        def import_report(request: Request, response: Response, body: MarketBrief) -> RunSnapshot:
+            return manager(request).import_report(owner(request, response), body)
 
     @api.get("/runs/{run_id}/report")
     def get_report(request: Request, run_id: UUID) -> MarketBrief:
@@ -164,8 +177,15 @@ def create_app(settings: Settings | None = None, *, runtime_factory: Callable[..
     return application
 
 
-def create_synthetic_app() -> FastAPI:
-    return create_app(Settings(web_live_enabled=False))
+def create_synthetic_app(*, render_hostname: str | None = None) -> FastAPI:
+    if render_hostname is None:
+        return create_app(Settings(web_live_enabled=False))
+    if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.onrender\.com", render_hostname):
+        raise ValueError("A valid Render service hostname is required.")
+    if not (_FRONTEND / "index.html").is_file():
+        raise RuntimeError("The public demonstration requires built frontend assets.")
+    settings = Settings(web_live_enabled=False, web_max_active_runs=1, web_session_ttl_minutes=10)
+    return create_app(settings, render_hostname=render_hostname)
 
 
 app = create_app()

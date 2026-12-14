@@ -92,6 +92,7 @@ class Capabilities(InputModel):
     demo_enabled: Literal[True] = True
     live_enabled: bool
     live_markets: list[str]
+    report_import_enabled: bool = True
     session_ttl_minutes: int
     limits: dict[str, int]
 

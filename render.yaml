@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: talent-market-scout-demo
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health

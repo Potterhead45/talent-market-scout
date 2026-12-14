@@ -66,6 +66,7 @@ class _Run:
     cancel: Event = field(default_factory=Event)
     updated: datetime = field(default_factory=lambda: datetime.now(UTC))
     touched: float = field(default_factory=monotonic)
+    created: float = field(default_factory=monotonic)
     stage: str | None = None
     criteria: HiringCriteria | None = None
     plan: SearchPlan | None = None
@@ -81,10 +82,12 @@ class _Run:
 
 
 class RunManager:
-    def __init__(self, settings: Settings, factory: Callable[..., Runtime] = make_runtime, *, capacity: int = 32):
+    def __init__(self, settings: Settings, factory: Callable[..., Runtime] = make_runtime, *, capacity: int = 32,
+                 absolute_retention: bool = False):
         self.settings, self.factory = settings, factory
         self.capacity = capacity
         self.ttl = settings.web_session_ttl_minutes * 60
+        self.absolute_retention = absolute_retention
         self.runs: dict[UUID, _Run] = {}
         self.lock = RLock()
         self.executor = ThreadPoolExecutor(max_workers=settings.web_max_active_runs, thread_name_prefix="scout")
@@ -296,7 +299,8 @@ class RunManager:
 
     def _prune(self):
         now = monotonic()
-        expired = [key for key, run in self.runs.items() if run.status not in ACTIVE and now - run.touched > self.ttl]
+        expired = [key for key, run in self.runs.items() if run.status not in ACTIVE
+                   and now - (run.created if self.absolute_retention else run.touched) > self.ttl]
         for key in expired:
             self._release(self.runs.pop(key))
 

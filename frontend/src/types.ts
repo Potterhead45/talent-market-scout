@@ -29,6 +29,7 @@ export interface Example {
 
 export interface Capabilities {
   demo_enabled: true
+  report_import_enabled: boolean
   live_enabled: boolean
   live_markets: string[]
   session_ttl_minutes: number

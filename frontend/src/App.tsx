@@ -40,10 +40,11 @@ export default function App() {
     event.target.value = ''
     if (file && await workspace.upload(file)) navigate('brief')
   }
-  const uploadButton = <label className="button secondary upload-button">
+  const canImport = workspace.capabilities?.report_import_enabled === true
+  const uploadButton = canImport && <label className="button secondary upload-button">
     <Upload size={16} aria-hidden="true" /> Import a saved brief
     <input type="file" aria-label="Import a saved brief" accept=".json,application/json"
-      disabled={workspace.pending || !workspace.capabilities} onChange={(event) => void upload(event)} />
+      disabled={workspace.pending} onChange={(event) => void upload(event)} />
   </label>
   return <div className="app-shell">
     <a href="#main-content" className="skip-link">Skip to content</a>
@@ -94,7 +95,8 @@ export default function App() {
           report={workspace.report} run={workspace.run} download={(type) => void workspace.download(type)} /> : <>
           <PageTitle title="Market brief">Review demand, compensation, and recommendations backed by the observed sample.</PageTitle>
           {workspace.run?.report_available ? <Card><Spinner label="Loading validated brief…" /></Card> :
-            <Empty title="No brief is open" description="Complete a research run or open a validated MarketBrief JSON export."
+            <Empty title="No brief is open" description={canImport
+              ? 'Complete a research run or open a validated MarketBrief JSON export.' : 'Complete a synthetic research run to open its brief.'}
               action={<div className="row-actions">{uploadButton}
                 <NextAction onClick={() => navigate(workspace.run ? 'current' : 'research')}>{workspace.run ? 'View research' : 'New research'}</NextAction>
               </div>} />}
@@ -110,8 +112,8 @@ export default function App() {
             </Card>)}
           </div>
           {!workspace.examples.length && workspace.connecting && <Card><Spinner label="Loading examples…" /></Card>}
-          <Card className="import-card"><span className="icon-box muted"><Upload size={20} aria-hidden="true" /></span>
-            <div><h2>Have an existing brief?</h2><p>Open a private JSON export locally without repeating research.</p></div>{uploadButton}</Card>
+          {canImport && <Card className="import-card"><span className="icon-box muted"><Upload size={20} aria-hidden="true" /></span>
+            <div><h2>Have an existing brief?</h2><p>Open a private JSON export locally without repeating research.</p></div>{uploadButton}</Card>}
         </>}
         {page === 'methodology' && <>
           <PageTitle title="Methodology">What Scout measures, how evidence is used, and where the sample has limits.</PageTitle>
