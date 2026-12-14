@@ -1,6 +1,6 @@
 # Synthetic demo walkthrough
 
-**Target duration** 2 minutes 40 seconds. Start on New research with the [credential-free preview](../../README.md#quick-start-without-credentials) running. Keep the fictional Texas report handy for the final import. [Texas JSON](../examples/texas-mechanical-engineer.json)
+**Target duration** 2 minutes 40 seconds. Start on New research with the [live public demo](https://talent-market-scout-9uog.onrender.com) (allow 50+ seconds for a Render Free cold start if idle) or the [credential-free local preview](../../README.md#quick-start-without-credentials) running. Keep the fictional Texas report handy for the final import when using the local preview (public import is disabled on Render). [Texas JSON](../examples/texas-mechanical-engineer.json)
 
 | Time | Screen action | Narration |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 
 ## Recording checklist
 
-- Run the synthetic-only factory and verify its mode before recording. Use a clean browser profile and a 1,440 px viewport.
+- Run the live public demo or local synthetic-only factory and verify its mode before recording. Use a clean browser profile and a 1,440 px viewport.
 - Rehearse the two requests and test the local Texas fixture import. Keep the file picker free of unrelated files or trim that segment after recording.
 - Minimize unrelated windows, tabs and notifications. Exclude `.env`, private reports and provider logs.
 - Capture the clarification and actual progress. If work finishes quickly, use the completed timeline that records the stages.

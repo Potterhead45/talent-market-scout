@@ -2,13 +2,23 @@
 
 Talent Market Scout turns a hiring request into an evidence-grounded market brief. It asks targeted questions when the role or geography is unclear, retrieves and filters postings within an approved scope, and exports a validated JSON and Markdown brief. The recruiter workspace supports a credential-free demo with visibly labeled fictional evidence.
 
-[One-page technical write-up](docs/submission/technical-writeup.md) · [Print-friendly version](docs/submission/technical-writeup.html) · [GitHub repository](https://github.com/Potterhead45/talent-market-scout)
+[Live public demo](https://talent-market-scout-9uog.onrender.com) · [One-page technical write-up](docs/submission/technical-writeup.md) · [Print-friendly version](docs/submission/technical-writeup.html) · [GitHub repository](https://github.com/Potterhead45/talent-market-scout)
 
 A job-search result count alone cannot tell a recruiter how many distinct, relevant postings were observed, which salaries are comparable, or whether the postings support claims about skills. This project tracks those denominators and source references throughout the run.
 
 ![Recruiter workspace showing a fictional Bangalore market brief](docs/screenshots/04-market-brief.png)
 
 [Clarification](docs/screenshots/02-clarification.png) · [Compensation](docs/screenshots/05-compensation.png) · [Skills](docs/screenshots/08-skills.png) · [Evidence detail](docs/screenshots/06-evidence.png) · [Run notes](docs/screenshots/09-run-notes.png) · [Insufficient evidence](docs/screenshots/07-mobile.png)
+
+## Live public demo (synthetic-only)
+
+Open [the hosted Render demo](https://talent-market-scout-9uog.onrender.com) to test the deployed application without credentials.
+
+- **Synthetic-only disclosure.** The public deployment runs with zero provider credentials and visibly disables live research and report import. Every listing, employer, and salary figure shown in the public demo is fictional fixture data, not real market data. Real Groq and Jooble integrations are available through local configuration (see [Local development and live configuration](#local-development-and-live-configuration)).
+- **Render Free cold start.** The service runs on Render Free (`512 MiB` RAM, `0.1` CPU) and spins down after 15 minutes of inactivity; the first request after idle may take **50 seconds or more** to wake up.
+- **Session-scoped, in-memory storage.** Runs, LangGraph checkpoints, and reports are stored in memory within a single Uvicorn worker, bound to an `__Host-` HTTP-only cookie, expire after **10 minutes** on the public demo, and are cleared on server restart.
+- **Test the Bangalore workflow.** Select or enter **Data Analyst, Bangalore** and click **Start research** to observe real LangGraph progress stages, demand and compensation analysis, skill citations, evidence references, and JSON/Markdown downloads.
+- **Test the Texas clarification workflow.** Select or enter **Engineer, Texas** and click **Start research**. The graph pauses at a human-in-the-loop interrupt (`Research clarification`). Refreshing the browser preserves the pending question; choose **Mechanical Engineer** and click **Continue research** to resume on the same LangGraph thread and inspect the final brief and limitations.
 
 ## Quick start without credentials
 
@@ -111,6 +121,12 @@ Pop-Location
 ```
 
 Stop local preview servers before Playwright claims ports 8000 and 5173. Windows uses Microsoft Edge. On other platforms, run `npx playwright install chromium` first. Automated tests use fixture dependencies and public synthetic reports. The standalone `scripts.verify_apis` and `scripts.verify_discovery` commands are live diagnostic tools and are outside the regression suite.
+
+### Verified test counts and Linux container preflight
+
+- **Automated regression suite (190 tests):** **182** backend tests (`pytest`), **4** frontend component tests (`vitest`), and **4** Playwright E2E browser tests.
+- **Linux Docker preflight:** Passed on a `512 MiB` RAM / `0.1` CPU / `0` swap container ([GitHub Actions run 49347497098](https://github.com/Potterhead45/talent-market-scout/actions/runs/49347497098), defined in [docker-preflight.yml](.github/workflows/docker-preflight.yml)).
+- **Measured container resources:** **107.92 MiB** peak kernel memory (`21.1%` of `512 MiB`), **1** Uvicorn worker, **0** OOM events, **0** container restarts, and **0** external provider requests across startup, Bangalore/Texas workflows, 144 concurrent downloads, and 16-run capacity retention.
 
 ## Evidence, limits, and privacy
 
