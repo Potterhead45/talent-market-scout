@@ -217,11 +217,12 @@ async function testBrowser() {
 }
 
 async function testSecurity({ bangalore, texas }) {
-  for (const badHost of ['foreign.example', `${hostname}:8000`]) {
-    const bad = await tunnel('/api/health', { headers: { host: badHost }, ip: '192.0.2.9' })
-    status(bad, 400, `Untrusted host ${badHost}`)
-    assert.equal(bad.body.toString('utf8'), 'Invalid host header')
-  }
+  const badForeign = await tunnel('/api/health', { headers: { host: 'foreign.example' }, ip: '192.0.2.9' })
+  status(badForeign, 400, 'Untrusted host foreign.example')
+  assert.equal(badForeign.body.toString('utf8'), 'Invalid host header')
+  const badPort = await tunnel('/api/health', { headers: { host: `${hostname}:8000` }, ip: '192.0.2.9' })
+  status(badPort, 400, `Untrusted host ${hostname}:8000`)
+  assert.equal(json(badPort).error.code, 'invalid_host')
   report.checks.trustedHostValidation = true
 
   const anonymous = session('192.0.2.9')
