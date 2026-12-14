@@ -220,7 +220,7 @@ async function testSecurity({ bangalore, texas }) {
   for (const badHost of ['foreign.example', `${hostname}:8000`]) {
     const bad = await tunnel('/api/health', { headers: { host: badHost }, ip: '192.0.2.9' })
     status(bad, 400, `Untrusted host ${badHost}`)
-    assert.equal(json(bad).error.code, 'invalid_host')
+    assert.equal(bad.body.toString('utf8'), 'Invalid host header')
   }
   report.checks.trustedHostValidation = true
 
